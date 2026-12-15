@@ -6,7 +6,7 @@
 # alongside it. TARGET_RES/TARGET_MANIFEST are set in phase 00 (dev-aware).
 
 log "[6/9] aapt: generate R.java"
-aapt package -f -m \
+aapt package -f -m --custom-package "$PKG" \
     -J "$GEN_DIR" \
     -M "$TARGET_MANIFEST" \
     -S "$TARGET_RES" \

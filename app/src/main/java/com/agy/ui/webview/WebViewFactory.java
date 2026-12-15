@@ -1,6 +1,7 @@
 package com.agy.ui.webview;
 
 import android.content.Context;
+import android.content.pm.ApplicationInfo;
 import android.os.Build;
 import android.view.MotionEvent;
 import android.view.View;
@@ -38,8 +39,8 @@ public final class WebViewFactory {
         WebSettingsFactory.configure(view);
 
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.KITKAT) {
-            boolean isDevBuild = context != null && "com.agy.dev".equals(context.getPackageName());
-            WebView.setWebContentsDebuggingEnabled(isDevBuild);
+            boolean debuggable = (context.getApplicationInfo().flags & ApplicationInfo.FLAG_DEBUGGABLE) != 0;
+            WebView.setWebContentsDebuggingEnabled(debuggable);
         }
         return view;
     }
